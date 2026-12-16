@@ -4,7 +4,7 @@ The repository intentionally contains no bulk original raster, building-vector o
 
 ## Required data products
 
-The study uses twelve projected 24 × 24 km windows; the climate data additionally cover a 15 km buffer. All winter months are October–April. The original acquisition archive spans calendar 2017–2025 (63 winter-month files per monthly product and city; includes partial edge seasons). V2 covers eight complete winters (2017/18–2024/25); primary V4, V6, V7 and V8 use six (2019/20–2024/25). For complete reruns of every reported comparison, retain the original full 2017–2025 archive.
+The study uses twelve projected 24 × 24 km windows; the climate data additionally cover a 15 km buffer. All winter months are October–April. The original acquisition archive spans calendar 2017–2025 (63 winter-month files per monthly product and city; includes partial edge seasons).
 
 | Product / exact Earth Engine ID | Period and grid | Export basename (prefix with `<City>_`) | Role |
 |---|---|---|---|
@@ -25,15 +25,7 @@ The study uses twelve projected 24 × 24 km windows; the climate data additional
 | [Chinese Thermal Comfort Dataset](https://doi.org/10.17605/OSF.IO/D465N) | All 3 original survey CSVs; winter heating observations selected by V7 | `ThermalComfort/Chinese Thermal Comfort Dataset Class I.csv`, similarly II and III | Empirical indoor reference, Harbin and Dalian |
 | GEE generated metadata | All selected calendar years / winter start dates | `optical_inventory_YYYY.csv`, `optical_inventory_2017_JanApr.csv`, `ROI.geojson` and city manifest | Acquisition availability, projected study geometry |
 
-Optional: hourly ERA5 CSVs (`ERA5_hourly_YYYYMM.csv`) are not needed for the final daily analysis. Original exports included them; if downloading, use original GEE script with daily/hourly switches as desired. Remove identical duplicate CSVs; duplicate boundary hour can occur due to flux interval handling. Optional MOD11A2/MYD11A2 (8-day composite) exports were disabled by default; V4's eight-day-window sensitivity aggregates the daily MOD11A1/MYD11A1 observations, not those composites. CBRA, Cloud Score+, HLS, Sentinel-1, field surveys, UAV, insulation and heat-flux measurements are not required inputs to reproduce the present study, and were not used as independent validation.
-
-## GEE export procedure
-
-1. Register an eligible Earth Engine account and Cloud project at https://code.earthengine.google.com/. No credentials or private assets are included.
-2. Open `acquisition/GEE_V4_optical_context.js` in the Code Editor. It retains the original export code with ERA5 switches disabled. For full original archive use `BATCH_YEARS: [2017,2018,2019,2020,2021,2022,2023,2024,2025]`, `ANNUAL_YEARS` same, `INCLUDE_JAN_APR_2017: true`, and one city per run (`CITY_BATCH: 1` through `12`). For a 2024/25 pilot set `BATCH_YEARS: [2024]`, `ANNUAL_YEARS: [2024]`, `INCLUDE_JAN_APR_2017: false`. Use the same city order and batch index in both scripts. Use smaller year batches as necessary. Static rasters only once per city; annual reference exports once per year. Start the generated Tasks and confirm completion; clicking Run alone does not download the data.
-3. Run `acquisition/GEE_V4_ERA5_daily.js` separately for the same city/year selection. Do not substitute `ERA5_LAND/DAILY_AGGR`: the study daily product is derived from hourly states and interval-end fluxes in China standard time. The native grid avoids the large high-resolution multiband file size error. `GEE_V4_original.js` is the unchanged archived script and remains available to recreate all original export options.
-4. Copy the completed city folders to `GoogleDriveDownload/`. Keep names, band descriptions, CRS and affine transforms unchanged. No resampling or conversion to RGB. The monthly files contain date-labelled bands (`YYYYMMDD_band`); months with no scenes contain a masked `NO_OBSERVATIONS` placeholder. V2/V6 require those band names, not an arbitrary time stack. Resolve nonidentical duplicate exports and spatially mosaic split tiles (same bands, CRS, alignment and nodata) before processing. Do not concatenate split tiles as additional time observations.
-5. Export native MODIS grids; their QA bands and sinusoidal metadata must remain intact. Regional climate support is not individual rooftop temperature. Keep the original data acquisition dates and product version snapshots for the paper.
+Optional: hourly ERA5 CSVs (`ERA5_hourly_YYYYMM.csv`) are not needed for the final daily analysis. Original exports included them; if downloading, use GEE script with daily/hourly switches as desired. Remove identical duplicate CSVs; duplicate boundary hour can occur due to flux interval handling. Optional MOD11A2/MYD11A2 (8-day composite) exports were disabled by default. CBRA, Cloud Score+, HLS, Sentinel-1, field surveys, UAV, insulation and heat-flux measurements are not required inputs to reproduce the present study, and were not used as independent validation.
 
 ### Exported band contract
 
@@ -45,24 +37,13 @@ Optional: hourly ERA5 CSVs (`ERA5_hourly_YYYYMM.csv`) are not needed for the fin
 
 ## CMAB and indoor survey files
 
-Download the provincial CMAB shapefiles (all associated `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` where available). Do not combine other national releases or substitute another rooftop dataset when reproducing. V5 release is the linked recommended source, but the exact release and original file checksums used in the existing local clip have not been independently recovered; the author must verify them before archival release. Use existing clipped GeoPackages when reproducing IDs; the supplied clip utility is adapted from the study's original clipping script. It preserves FIDs, relative source paths, original and clipped areas, edge flags and normalized geometry duplicate counts. `nc_id` depends on sorted input paths and feature order. Re-clipping with a different version or ordering may create different IDs; never join old phenology by new IDs without geometry verification. Estimated `Age` is a development-age proxy; `pred_h`, `type_2023` and other attributes must be interpreted using source documentation. They do not measure heating status or roof conductance.
-
-Download the three original Chinese Thermal Comfort CSVs, preserving the two-row headers and original filenames/encoding. The actual original survey-file SHA-256 values are in `reference_input_sha256.txt`. V7 filters explicit winter heating and indoor air temperatures at 0.6 m, aggregates by survey date and uses direct Harbin/Dalian anchors and transferred scenarios elsewhere. Internal ceiling temperatures are not exterior roof temperatures. Never publish record-level survey data in this code repository; users obtain them from the original provider.
-
+Download the provincial CMAB shapefiles (all associated `.shp`, `.shx`, `.dbf`, `.prj` and `.cpg` where available). Do not combine other national releases or substitute another rooftop dataset when reproducing. 
 ## Source citations and terms
 
 - Zhang, Y., Zhao, H. & Long, Y. CMAB: A Multi-Attribute Building Dataset of China. *Scientific Data* (2025). https://doi.org/10.1038/s41597-025-04730-5. Dataset V5: https://doi.org/10.17632/b4t2wxhn2y.5.
 - Yang, L. et al. The Chinese thermal comfort dataset. *Scientific Data* **10**, 662 (2023). https://doi.org/10.1038/s41597-023-02568-3. Data: https://doi.org/10.17605/OSF.IO/D465N.
 - ERA5-Land product documentation: https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY. Cite the applicable Copernicus/ECMWF product and access date as requested by the provider.
 - For all Earth observation products, follow the citation and attribution terms on the exact linked product catalog pages above. See also https://developers.google.com/earth-engine/datasets/catalog.
-- Mechanistic background: https://doi.org/10.1016/j.csite.2022.102248 and https://doi.org/10.1007/s12273-024-1119-4.
+Third-party data and any derived data remain subject to provider terms. Code release does not confer redistribution rights or licenses on external data. 
 
-Third-party data and any derived data remain subject to provider terms. Code release does not confer redistribution rights or licenses on external data. The authors should review permissions for the proposed public source-data archive and record the actual dataset releases and access dates in the manuscript before publication.
-
-## V8 seasonal thermal inputs (final manuscript)
-
-For the primary Terra analysis, retrieve the 504 city-month MOD11A1 daily-band stacks for October–April of winters 2019/20–2024/25, not monthly mean LST products. Preserve each native sinusoidal cell and all six date-labelled temperature and QA bands. The V8 script corrects the known original export CRS metadata issue only when detected; it does not interpolate LST. For each winter starting year, the VIIRS annual file for that year and the following year are required for October–April radiance; the starting-year file also supplies May–September. Summer optical reference, GHSL 100-m built surface (2020) and building height (2018) are needed for the revised Fig. 1. Aqua is optional, processed separately, and was not part of the final V8 regional results.
-
-The archived V8 inventory has 12 incomplete October 2022 MOD11A1 stacks (19 of 31 daily records in every city). The exact archived synthesis excludes those monthly stacks and the affected October–November and October–April composites; midwinter and late-season composites retain 72 city-winters. A fresh export may recover the missing dates and change results; treat that as a new sensitivity or revised dataset, not the archived result. Do not remove valid newly retrieved data silently or claim that the original gaps persist in the provider catalog. The archived audit is included in the companion numerical source-data package.
-
-The CMAB paper also identifies an official Figshare code/data deposition: https://doi.org/10.6084/m9.figshare.27992417.v2. The Mendeley V5 link is a documented alternative distribution, not proof that this release was the original local source. Verify the original provincial bundles and checksums.
+The CMAB paper also identifies an official Figshare code/data deposition: https://doi.org/10.6084/m9.figshare.27992417.v2.
