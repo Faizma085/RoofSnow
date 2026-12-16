@@ -8,7 +8,7 @@ Twelve 24 × 24 km projected urban windows in Northeast China; these are samplin
 
 ## 2. Data availability and downloads
 
-**Read [docs/DATA_AVAILABILITY.md](docs/DATA_AVAILABILITY.md) before downloading.** It contains the exact product IDs, periods, resolutions, filenames, bands, preprocessing steps, provider links and citations. No private Drive links or credentials are required by the code.
+**Read [/DATA_AVAILABILITY.md](docs/DATA_AVAILABILITY.md) before downloading.** It contains the exact product IDs, periods, resolutions, filenames, bands, preprocessing steps, provider links and citations. No private Drive links or credentials are required by the code.
 
 | Data | Source | Required for |
 |---|---|---|
