@@ -1,4 +1,4 @@
-"""Repository adaptation of the study's provincial CMAB clipping code.
+"""Provincial CMAB clipping code.
 Use original provincial shapefiles, preserve the original source paths/FIDs and
 24 km UTM squares. Preserve the same sorted inputs to reproduce nc_id numbering.
 """
