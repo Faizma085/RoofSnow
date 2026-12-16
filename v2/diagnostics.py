@@ -1,4 +1,4 @@
-"""V2 diagnostics from saved roof-date/phenology tables; no raw raster reads."""
+"""Roof-date/phenology tables."""
 from common import *
 from phenology import bracket
 
