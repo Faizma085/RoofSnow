@@ -1,0 +1,13 @@
+city,province,longitude,latitude,epsg,half_width_m
+Harbin,Heilongjiang,126.63,45.75,32652,12000
+Qiqihar,Heilongjiang,123.96,47.34,32651,12000
+Daqing,Heilongjiang,125.10,46.59,32651,12000
+Jiamusi,Heilongjiang,130.32,46.80,32652,12000
+Mudanjiang,Heilongjiang,129.60,44.58,32652,12000
+Changchun,Jilin,125.32,43.88,32651,12000
+Jilin,Jilin,126.55,43.84,32652,12000
+Siping,Jilin,124.35,43.17,32651,12000
+Shenyang,Liaoning,123.43,41.81,32651,12000
+Fushun,Liaoning,123.95,41.88,32651,12000
+Anshan,Liaoning,122.99,41.11,32651,12000
+Dalian,Liaoning,121.62,38.92,32651,12000
