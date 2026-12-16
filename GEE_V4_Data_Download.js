@@ -1,15 +1,4 @@
 /* ROOFTOP SNOW PHENOLOGY | Northeast China, 12 cities | GEE JavaScript
- * Paste entire file into https://code.earthengine.google.com/ and click Run.
- * V4 DEFAULT: full 2017-2025 archive, one city per run (CITY_BATCH 1-12).
- * Winter data: every Jan-Apr and Oct-Dec month in calendar years 2017-2025.
- * Eight complete winters 2017/18-2024/25, plus two partial edge seasons.
- * Annual summer reference and VIIRS: every year 2017-2025.
- * Set CITY_BATCH to 1, 2, ..., 12; run each batch and start its Tasks.
- * Do not submit all batches at once; wait for available task quota and Drive space.
- * Each city gets its own Drive folder, UTM grid and 24 km x 24 km urban window.
- * Run export tasks in Tasks tab; use city/year batches to manage storage and quota.
- * City centres are approximate sampling centres, not administrative boundaries.
- * Retains V3 geometry corrections and all dataset processing.
  */
 
 // ==================== 1. CONFIGURATION ====================
