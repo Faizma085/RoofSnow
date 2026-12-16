@@ -1,4 +1,4 @@
-"""Run the NatureCity local 12-city pipeline. Python 3.11/3.12 recommended."""
+"""Run the 2-city. Python 3.11/3.12 recommended."""
 from pathlib import Path
 import argparse, logging, traceback, time, sys, os, hashlib
 os.environ.setdefault('OMP_NUM_THREADS','2')
