@@ -38,7 +38,7 @@ Use `--root "G:\Nature_City"` instead on Windows. The launcher disables PROJ net
 
 ## 4. Citation, licensing and release status
 
-Manuscript: *Urban gradients in surface and rooftop snow disappearance across Northeast China*. Author names, year of publication, DOI and final code release identifier must be supplied by the authors at publication; no DOI or accession is assigned by this preparation. Cite the third-party products and data papers listed in the data guide. In particular:
+Manuscript: *The title will be released after publication*. Faiz et al.; no DOI or accession is assigned. Cite the third-party products and data papers listed in the data guide. In particular:
 
 - Zhang, Zhao & Long (2025), CMAB: https://doi.org/10.1038/s41597-025-04730-5; linked V5 data release https://doi.org/10.17632/b4t2wxhn2y.5.
 - Yang et al. (2023), Chinese thermal comfort dataset: https://doi.org/10.1038/s41597-023-02568-3; https://doi.org/10.17605/OSF.IO/D465N.
