@@ -1,4 +1,4 @@
-"""Shared configuration, exact V4 grid conventions, and safe I/O."""
+"""Shared configuration, Grid conventions."""
 from pathlib import Path
 import hashlib, json, re, math, logging
 import numpy as np
