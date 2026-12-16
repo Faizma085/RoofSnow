@@ -1,4 +1,4 @@
-"""V2 publication figures; original numeric tables remain unchanged in redraw mode."""
+"""Figures"""
 from common import *
 import matplotlib
 matplotlib.use('Agg')
